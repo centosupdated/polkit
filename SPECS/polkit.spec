@@ -6,11 +6,15 @@
 Summary: An authorization framework
 Name: polkit
 Version: 0.112
-Release: 1%{?dist}
+Release: 5%{?dist}
 License: LGPLv2+
 URL: http://www.freedesktop.org/wiki/Software/polkit
 Source0: http://www.freedesktop.org/software/polkit/releases/%{name}-%{version}.tar.gz
 Source1: http://www.freedesktop.org/software/polkit/releases/%{name}-%{version}.tar.gz.sign
+# https://bugs.freedesktop.org/show_bug.cgi?id=71894
+Patch0: polkit-0.112-XDG_RUNTIME_DIR.patch
+# https://bugs.freedesktop.org/show_bug.cgi?id=60847
+Patch1: polkit-0.112-PolkitAgentSession-race.patch
 Group: System Environment/Libraries
 BuildRequires: glib2-devel >= 2.30.0
 BuildRequires: expat-devel
@@ -77,6 +81,8 @@ Development documentation for polkit.
 
 %prep
 %setup -q
+%patch0 -p1 -b .XDG_RUNTIME_DIR
+%patch1 -p1 -b .PolkitAgentSession-race
 
 %build
 %if 0%{?enable_autoreconf}
@@ -90,7 +96,7 @@ export LDFLAGS='-pie -Wl,-z,now -Wl,-z,relro'
         --disable-static \
         --enable-introspection \
         --disable-examples \
-        --enable-libsystemd-login=yes
+        --enable-libsystemd-login=yes --with-mozjs=mozjs-17.0
 make V=1
 
 %install
@@ -163,6 +169,21 @@ exit 0
 %{_datadir}/gtk-doc
 
 %changelog
+* Mon Feb 10 2014 Miloslav Trmač <mitr@redhat.com> - 0.112-5
+- Fix a PolkitAgentSession race condition
+  Resolves: #1063193
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 0.112-4
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 0.112-3
+- Mass rebuild 2013-12-27
+
+* Sat Dec  7 2013 Miloslav Trmač <mitr@redhat.com> - 0.112-2
+- Workaround pam_systemd setting broken XDG_RUNTIME_DIR
+  Resolves: #1033774
+- Always use mozjs-17.0 even if js-devel is installed
+
 * Wed Sep 18 2013 Miloslav Trmač <mitr@redhat.com> - 0.112-1
 - Update to polkit-0.112
 - Resolves: #1005135, CVE-2013-4288
