@@ -6,7 +6,7 @@
 Summary: An authorization framework
 Name: polkit
 Version: 0.112
-Release: 5%{?dist}
+Release: 6%{?dist}
 License: LGPLv2+
 URL: http://www.freedesktop.org/wiki/Software/polkit
 Source0: http://www.freedesktop.org/software/polkit/releases/%{name}-%{version}.tar.gz
@@ -15,6 +15,8 @@ Source1: http://www.freedesktop.org/software/polkit/releases/%{name}-%{version}.
 Patch0: polkit-0.112-XDG_RUNTIME_DIR.patch
 # https://bugs.freedesktop.org/show_bug.cgi?id=60847
 Patch1: polkit-0.112-PolkitAgentSession-race.patch
+# https://bugs.freedesktop.org/show_bug.cgi?id=69501
+Patch2: polkit-0.112-CVE-2015-3256.patch
 Group: System Environment/Libraries
 BuildRequires: glib2-devel >= 2.30.0
 BuildRequires: expat-devel
@@ -83,6 +85,7 @@ Development documentation for polkit.
 %setup -q
 %patch0 -p1 -b .XDG_RUNTIME_DIR
 %patch1 -p1 -b .PolkitAgentSession-race
+%patch2 -p1 -b .CVE-2015-3256
 
 %build
 %if 0%{?enable_autoreconf}
@@ -117,17 +120,19 @@ exit 0
 # and ignores the fact.  This is in fact what we want, polkit.service does not
 # have an [Install] section and it is always started on demand.
 %systemd_post polkit.service
+# Restart snould usually be done in %%postun, but that wasn’t the case with
+# polkit-0.112-5 and earlier. This is a workaround to ensure restarting on
+# upgrades from earlier versions.
+if [ $1 -gt 1 ]; then
+    /usr/bin/systemctl try-restart polkit.service >/dev/null 2>&1 || :
+fi
 
 %preun
 %systemd_preun polkit.service
 
 %postun
 /sbin/ldconfig
-# Not %%systemd_postun_with_restart - let's err on the side of safety, and keep
-# the daemon, with its temporary authorizations and agent registrations, running
-# after the upgrade as well; it would be unfortunate if the upgrade tool failed
-# because a component can't handle polkitd losing state.
-%systemd_postun
+%systemd_postun_with_restart polkit.service
 
 %files -f polkit-1.lang
 %defattr(-,root,root,-)
@@ -169,6 +174,10 @@ exit 0
 %{_datadir}/gtk-doc
 
 %changelog
+* Mon Oct 19 2015 Miloslav Trmač <mitr@redhat.com> - 0.112-6
+- Fix CVE-2015-3256
+  Resolves: #1271790
+
 * Mon Feb 10 2014 Miloslav Trmač <mitr@redhat.com> - 0.112-5
 - Fix a PolkitAgentSession race condition
   Resolves: #1063193
