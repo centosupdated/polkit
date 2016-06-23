@@ -6,7 +6,7 @@
 Summary: An authorization framework
 Name: polkit
 Version: 0.112
-Release: 6%{?dist}
+Release: 7%{?dist}
 License: LGPLv2+
 URL: http://www.freedesktop.org/wiki/Software/polkit
 Source0: http://www.freedesktop.org/software/polkit/releases/%{name}-%{version}.tar.gz
@@ -17,6 +17,8 @@ Patch0: polkit-0.112-XDG_RUNTIME_DIR.patch
 Patch1: polkit-0.112-PolkitAgentSession-race.patch
 # https://bugs.freedesktop.org/show_bug.cgi?id=69501
 Patch2: polkit-0.112-CVE-2015-3256.patch
+# https://bugs.freedesktop.org/show_bug.cgi?id=88288
+Patch3: polkit-0.112-EnumerateActions-leak.patch
 Group: System Environment/Libraries
 BuildRequires: glib2-devel >= 2.30.0
 BuildRequires: expat-devel
@@ -86,6 +88,7 @@ Development documentation for polkit.
 %patch0 -p1 -b .XDG_RUNTIME_DIR
 %patch1 -p1 -b .PolkitAgentSession-race
 %patch2 -p1 -b .CVE-2015-3256
+%patch3 -p1 -b .EnumerateActions-leak
 
 %build
 %if 0%{?enable_autoreconf}
@@ -174,6 +177,10 @@ fi
 %{_datadir}/gtk-doc
 
 %changelog
+* Tue May 17 2016 Miloslav Trmač <mitr@redhat.com> - 0.112-7
+- Fix a memory leak when processing the result of EnumerateActions
+  Resolves: #1310738
+
 * Mon Oct 19 2015 Miloslav Trmač <mitr@redhat.com> - 0.112-6
 - Fix CVE-2015-3256
   Resolves: #1271790
