@@ -6,7 +6,7 @@
 Summary: An authorization framework
 Name: polkit
 Version: 0.112
-Release: 7%{?dist}
+Release: 9%{?dist}
 License: LGPLv2+
 URL: http://www.freedesktop.org/wiki/Software/polkit
 Source0: http://www.freedesktop.org/software/polkit/releases/%{name}-%{version}.tar.gz
@@ -177,6 +177,14 @@ fi
 %{_datadir}/gtk-doc
 
 %changelog
+* Wed Jul 6 2016 Miloslav Trmač <mitr@redhat.com> - 0.112-9
+- Update for another mozjs17 change, the pkg-config file name does not change.
+  Resolves: #1331776
+
+* Mon Jul 4 2016 Miloslav Trmač <mitr@redhat.com> - 0.112-8
+- Update for ABI change needed to fix use of 48-bit pointers on ARM64.
+  Resolves: #1331776
+
 * Tue May 17 2016 Miloslav Trmač <mitr@redhat.com> - 0.112-7
 - Fix a memory leak when processing the result of EnumerateActions
   Resolves: #1310738
