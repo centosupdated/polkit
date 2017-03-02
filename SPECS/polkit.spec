@@ -6,7 +6,7 @@
 Summary: An authorization framework
 Name: polkit
 Version: 0.112
-Release: 9%{?dist}
+Release: 11%{?dist}
 License: LGPLv2+
 URL: http://www.freedesktop.org/wiki/Software/polkit
 Source0: http://www.freedesktop.org/software/polkit/releases/%{name}-%{version}.tar.gz
@@ -19,6 +19,10 @@ Patch1: polkit-0.112-PolkitAgentSession-race.patch
 Patch2: polkit-0.112-CVE-2015-3256.patch
 # https://bugs.freedesktop.org/show_bug.cgi?id=88288
 Patch3: polkit-0.112-EnumerateActions-leak.patch
+# https://bugs.freedesktop.org/show_bug.cgi?id=72426
+Patch4: polkit-0.112-Polkit.spawn-leak.patch
+# https://bugs.freedesktop.org/show_bug.cgi?id=99741
+Patch5: polkit-0.112-agent-leaks.patch
 Group: System Environment/Libraries
 BuildRequires: glib2-devel >= 2.30.0
 BuildRequires: expat-devel
@@ -89,6 +93,8 @@ Development documentation for polkit.
 %patch1 -p1 -b .PolkitAgentSession-race
 %patch2 -p1 -b .CVE-2015-3256
 %patch3 -p1 -b .EnumerateActions-leak
+%patch4 -p1 -b .Polkit.spawn-leak
+%patch5 -p1 -b .agent-leaks
 
 %build
 %if 0%{?enable_autoreconf}
@@ -177,6 +183,14 @@ fi
 %{_datadir}/gtk-doc
 
 %changelog
+* Thu Feb 9 2017 Miloslav Trmač <mitr@redhat.com> - 0.112-11
+- Fix memory leaks when calling authentication agents
+  Resolves: #1380166
+
+* Thu Feb 2 2017 Miloslav Trmač <mitr@redhat.com> - 0.112-10
+- Fix a memory leak in Polkit.spawn calls from authorization rules
+  Resolves: #1380166
+
 * Wed Jul 6 2016 Miloslav Trmač <mitr@redhat.com> - 0.112-9
 - Update for another mozjs17 change, the pkg-config file name does not change.
   Resolves: #1331776
