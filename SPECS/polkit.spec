@@ -6,7 +6,7 @@
 Summary: An authorization framework
 Name: polkit
 Version: 0.112
-Release: 11%{?dist}
+Release: 12%{?dist}
 License: LGPLv2+
 URL: http://www.freedesktop.org/wiki/Software/polkit
 Source0: http://www.freedesktop.org/software/polkit/releases/%{name}-%{version}.tar.gz
@@ -23,6 +23,8 @@ Patch3: polkit-0.112-EnumerateActions-leak.patch
 Patch4: polkit-0.112-Polkit.spawn-leak.patch
 # https://bugs.freedesktop.org/show_bug.cgi?id=99741
 Patch5: polkit-0.112-agent-leaks.patch
+# https://bugs.freedesktop.org/show_bug.cgi?id=99741
+Patch6: polkit-0.112-polkitpermission-leak.patch
 Group: System Environment/Libraries
 BuildRequires: glib2-devel >= 2.30.0
 BuildRequires: expat-devel
@@ -95,6 +97,7 @@ Development documentation for polkit.
 %patch3 -p1 -b .EnumerateActions-leak
 %patch4 -p1 -b .Polkit.spawn-leak
 %patch5 -p1 -b .agent-leaks
+%patch6 -p1 -b .polkitpermission-leak.patch
 
 %build
 %if 0%{?enable_autoreconf}
@@ -183,6 +186,11 @@ fi
 %{_datadir}/gtk-doc
 
 %changelog
+* Tue Apr 4 2017 Miloslav Trmač <mitr@redhat.com> - 0.112-12
+- Fix a memory leak in PolkitPermission.
+  Patch by Rui Matos <tiagomatos@gmail.com>
+  Resolves: #1433915
+
 * Thu Feb 9 2017 Miloslav Trmač <mitr@redhat.com> - 0.112-11
 - Fix memory leaks when calling authentication agents
   Resolves: #1380166
