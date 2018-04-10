@@ -6,7 +6,7 @@
 Summary: An authorization framework
 Name: polkit
 Version: 0.112
-Release: 12%{?dist}
+Release: 14%{?dist}
 License: LGPLv2+
 URL: http://www.freedesktop.org/wiki/Software/polkit
 Source0: http://www.freedesktop.org/software/polkit/releases/%{name}-%{version}.tar.gz
@@ -186,6 +186,10 @@ fi
 %{_datadir}/gtk-doc
 
 %changelog
+* Tue Sep 19 2017 Yaakov Selkowitz <yselkowi@redhat.com> - 0.112-14
+- Rebuilt for mozjs17 48-bit VA on aarch64
+  Resolves: #1436518
+
 * Tue Apr 4 2017 Miloslav Trmač <mitr@redhat.com> - 0.112-12
 - Fix a memory leak in PolkitPermission.
   Patch by Rui Matos <tiagomatos@gmail.com>
