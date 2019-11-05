@@ -1,12 +1,12 @@
 # Only enable if using patches that touches configure.ac,
 # Makefile.am or other build system related files
 #
-#define enable_autoreconf 1
+%define enable_autoreconf 1
 
 Summary: An authorization framework
 Name: polkit
 Version: 0.115
-Release: 6%{?dist}
+Release: 9%{?dist}
 License: LGPLv2+
 URL: http://www.freedesktop.org/wiki/Software/polkit
 Source0: http://www.freedesktop.org/software/polkit/releases/%{name}-%{version}.tar.gz
@@ -20,6 +20,9 @@ Patch3: polkit-0.115-polkitagentlistener-res-leak.patch
 Patch4: polkit-0.115-spawning-zombie-processes.patch
 Patch5: polkit-0.115-CVE-2018-19788.patch
 Patch6: polkit-0.115-CVE-2019-6133.patch
+Patch7: polkit-0.115-pkttyagent-tty-echo-off-on-fail.patch
+Patch8: polkit-0.115-allow-uid-of-1.patch
+Patch9: polkit-0.115-move-to-mozjs60.patch
 
 
 BuildRequires: gcc-c++
@@ -30,7 +33,7 @@ BuildRequires: gtk-doc
 BuildRequires: intltool
 BuildRequires: gobject-introspection-devel
 BuildRequires: systemd, systemd-devel
-BuildRequires: pkgconfig(mozjs-52)
+BuildRequires: pkgconfig(mozjs-60)
 BuildRequires: git
 
 %if 0%{?enable_autoreconf}
@@ -114,7 +117,7 @@ export LDFLAGS='-pie -Wl,-z,now -Wl,-z,relro'
         --disable-static \
         --enable-introspection \
         --disable-examples \
-        --enable-libsystemd-login=yes --with-mozjs=mozjs-17.0
+        --enable-libsystemd-login=yes
 make V=1
 
 %install
@@ -185,6 +188,20 @@ exit 0
 %{_libdir}/girepository-1.0/*.typelib
 
 %changelog
+* Tue Sep 10 2019 Jan Rybar <jrybar@redhat.com> - 0.115-9
+- Rebuild to reflect mozjs60 s390 abi change
+- Related: rhbz#1746889
+
+* Thu Jun 13 2019 Jan Rybar <jrybar@redhat.com> - 0.115-8
+- Backport changing dependency to mozjs60
+- Resolves: rhbz#1729416
+
+* Thu Jun 13 2019 Jan Rybar <jrybar@redhat.com> - 0.115-7
+- pkttyagent: polkit-agent-helper-1 timeout leaves tty echo disabled
+- Mitigation of regression caused by fix of CVE-2018-19788
+- Resolves: rhbz#1693781
+- Resolves: rhbz#1693814
+
 * Mon Jan 21 2019 Jan Rybar <jrybar@redhat.com> - 0.115-6
 - Fix of CVE-2019-6133, PID reuse via slow fork
 - Resolves: rhbz#1667778
