@@ -6,7 +6,7 @@
 Summary: An authorization framework
 Name: polkit
 Version: 0.115
-Release: 9%{?dist}
+Release: 11%{?dist}
 License: LGPLv2+
 URL: http://www.freedesktop.org/wiki/Software/polkit
 Source0: http://www.freedesktop.org/software/polkit/releases/%{name}-%{version}.tar.gz
@@ -23,6 +23,8 @@ Patch6: polkit-0.115-CVE-2019-6133.patch
 Patch7: polkit-0.115-pkttyagent-tty-echo-off-on-fail.patch
 Patch8: polkit-0.115-allow-uid-of-1.patch
 Patch9: polkit-0.115-move-to-mozjs60.patch
+Patch10: polkit-0.115-jsauthority-memleak.patch
+Patch11: polkit-0.115-pkttyagent-tcsaflush-batch-erase.patch
 
 
 BuildRequires: gcc-c++
@@ -188,6 +190,14 @@ exit 0
 %{_libdir}/girepository-1.0/*.typelib
 
 %changelog
+* Mon Nov 04 2019 Jan Rybar <jrybar@redhat.com> - 0.115-11
+- pkttyagent: resetting terminal erases rest of input line
+- Resolves: rhbz#1757853
+
+* Tue Oct 29 2019 Jan Rybar <jrybar@redhat.com> - 0.115-10
+- Fix of jasuthority memleak
+- Resolves: rhbz#1745918
+
 * Tue Sep 10 2019 Jan Rybar <jrybar@redhat.com> - 0.115-9
 - Rebuild to reflect mozjs60 s390 abi change
 - Related: rhbz#1746889
