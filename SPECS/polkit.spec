@@ -6,7 +6,7 @@
 Summary: An authorization framework
 Name: polkit
 Version: 0.112
-Release: 23%{?dist}
+Release: 26%{?dist}
 License: LGPLv2+
 URL: http://www.freedesktop.org/wiki/Software/polkit
 Source0: http://www.freedesktop.org/software/polkit/releases/%{name}-%{version}.tar.gz
@@ -34,6 +34,8 @@ Patch12: polkit-0.112-CVE-2019-6133.patch
 Patch13: polkit-0.112-allow-uid-of-1.patch
 Patch14: polkit-0.112-pkttyagent-tty-echo-off-on-fail.patch
 Patch15: polkit-0.112-sigttou-if-bg-job.patch
+Patch16: polkit-0.112-pkttyagent-tcsaflush-batch-erase.patch
+Patch17: polkit-0.112-CVE-2018-1116.patch
 
 Group: System Environment/Libraries
 BuildRequires: glib2-devel >= 2.30.0
@@ -117,6 +119,8 @@ Development documentation for polkit.
 %patch13 -p1
 %patch14 -p1
 %patch15 -p1
+%patch16 -p1
+%patch17 -p1
 
 %build
 %if 0%{?enable_autoreconf}
@@ -207,6 +211,18 @@ fi
 %{_datadir}/gtk-doc
 
 %changelog
+* Wed Oct 23 2019 Jan Rybar <jrybar@redhat.com> - 0.112-26
+- Refined upstream fix of CVE-2018-1116 to avoid ABI changes
+- Related: rhbz#1601411
+
+* Mon Oct 21 2019 Jan Rybar <jrybar@redhat.com> - 0.112-25
+- fix of CVE-2018-1116
+- Resolves: rhbz#1601411
+
+* Fri Sep 27 2019 Jan Rybar <jrybar@redhat.com> - 0.112-24
+- pkttyagent: resetting terminal erases rest of input line
+- Resolves: rhbz#1753037
+
 * Thu Jul 11 2019 Jan Rybar <jrybar@redhat.com> - 0.112-23
 - pkttyagent: process stopped by SIGTTOU if run in background job
 - Resolves: rhbz#1724444
