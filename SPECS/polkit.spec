@@ -6,7 +6,7 @@
 Summary: An authorization framework
 Name: polkit
 Version: 0.115
-Release: 11%{?dist}
+Release: 12%{?dist}
 License: LGPLv2+
 URL: http://www.freedesktop.org/wiki/Software/polkit
 Source0: http://www.freedesktop.org/software/polkit/releases/%{name}-%{version}.tar.gz
@@ -25,6 +25,7 @@ Patch8: polkit-0.115-allow-uid-of-1.patch
 Patch9: polkit-0.115-move-to-mozjs60.patch
 Patch10: polkit-0.115-jsauthority-memleak.patch
 Patch11: polkit-0.115-pkttyagent-tcsaflush-batch-erase.patch
+Patch12: polkit-0.115-CVE-2021-3560.patch
 
 
 BuildRequires: gcc-c++
@@ -190,6 +191,10 @@ exit 0
 %{_libdir}/girepository-1.0/*.typelib
 
 %changelog
+* Tue May 25 2021 Jan Rybar <jrybar@redhat.com> - 0.115-12
+- early disconnection from D-Bus results in privilege esc.
+- Resolves: CVE-2021-3560
+
 * Mon Nov 04 2019 Jan Rybar <jrybar@redhat.com> - 0.115-11
 - pkttyagent: resetting terminal erases rest of input line
 - Resolves: rhbz#1757853
