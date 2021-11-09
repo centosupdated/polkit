@@ -6,7 +6,7 @@
 Summary: An authorization framework
 Name: polkit
 Version: 0.115
-Release: 11%{?dist}.1
+Release: 12%{?dist}
 License: LGPLv2+
 URL: http://www.freedesktop.org/wiki/Software/polkit
 Source0: http://www.freedesktop.org/software/polkit/releases/%{name}-%{version}.tar.gz
@@ -191,7 +191,7 @@ exit 0
 %{_libdir}/girepository-1.0/*.typelib
 
 %changelog
-* Tue May 25 2021 Jan Rybar <jrybar@redhat.com> - 0.115-11.1
+* Tue May 25 2021 Jan Rybar <jrybar@redhat.com> - 0.115-12
 - early disconnection from D-Bus results in privilege esc.
 - Resolves: CVE-2021-3560
 
