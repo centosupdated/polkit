@@ -6,7 +6,7 @@
 Summary: An authorization framework
 Name: polkit
 Version: 0.112
-Release: 26%{?dist}
+Release: 26%{?dist}.1
 License: LGPLv2+
 URL: http://www.freedesktop.org/wiki/Software/polkit
 Source0: http://www.freedesktop.org/software/polkit/releases/%{name}-%{version}.tar.gz
@@ -36,6 +36,7 @@ Patch14: polkit-0.112-pkttyagent-tty-echo-off-on-fail.patch
 Patch15: polkit-0.112-sigttou-if-bg-job.patch
 Patch16: polkit-0.112-pkttyagent-tcsaflush-batch-erase.patch
 Patch17: polkit-0.112-CVE-2018-1116.patch
+Patch18: polkit-0.112-cve-2021-4034.patch
 
 Group: System Environment/Libraries
 BuildRequires: glib2-devel >= 2.30.0
@@ -121,6 +122,7 @@ Development documentation for polkit.
 %patch15 -p1
 %patch16 -p1
 %patch17 -p1
+%patch18 -p1
 
 %build
 %if 0%{?enable_autoreconf}
@@ -211,6 +213,10 @@ fi
 %{_datadir}/gtk-doc
 
 %changelog
+* Fri Dec 17 2021 Jan Rybar <jrybar@redhat.com> - 0.112-26.1
+- pkexec: argv overflow results in local privilege esc.
+- Resolves: CVE-2021-4034
+
 * Wed Oct 23 2019 Jan Rybar <jrybar@redhat.com> - 0.112-26
 - Refined upstream fix of CVE-2018-1116 to avoid ABI changes
 - Related: rhbz#1601411
