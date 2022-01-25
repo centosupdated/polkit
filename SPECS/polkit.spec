@@ -6,7 +6,7 @@
 Summary: An authorization framework
 Name: polkit
 Version: 0.115
-Release: 12%{?dist}
+Release: 13%{?dist}.1
 License: LGPLv2+
 URL: http://www.freedesktop.org/wiki/Software/polkit
 Source0: http://www.freedesktop.org/software/polkit/releases/%{name}-%{version}.tar.gz
@@ -26,6 +26,7 @@ Patch9: polkit-0.115-move-to-mozjs60.patch
 Patch10: polkit-0.115-jsauthority-memleak.patch
 Patch11: polkit-0.115-pkttyagent-tcsaflush-batch-erase.patch
 Patch12: polkit-0.115-CVE-2021-3560.patch
+Patch13: polkit-0.115-CVE-2021-4034.patch
 
 
 BuildRequires: gcc-c++
@@ -191,6 +192,10 @@ exit 0
 %{_libdir}/girepository-1.0/*.typelib
 
 %changelog
+* Fri Dec 03 2021 Jan Rybar <jrybar@redhat.com> - 0.115-13.el8_5.1
+- pkexec: argv overflow results in local privilege esc.
+- Resolves: CVE-2021-4034
+
 * Tue May 25 2021 Jan Rybar <jrybar@redhat.com> - 0.115-12
 - early disconnection from D-Bus results in privilege esc.
 - Resolves: CVE-2021-3560
