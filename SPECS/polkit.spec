@@ -22,7 +22,7 @@
 Summary: An authorization framework
 Name: polkit
 Version: 0.117
-Release: 7%{?dist}
+Release: 8%{?dist}
 License: LGPLv2+
 URL: http://www.freedesktop.org/wiki/Software/polkit
 Source0: http://www.freedesktop.org/software/polkit/releases/%{name}-%{version}.tar.gz
@@ -30,6 +30,7 @@ Source1: http://www.freedesktop.org/software/polkit/releases/%{name}-%{version}.
 
 Patch1001: mozjs78.patch
 Patch1002: CVE-2021-3560.patch
+Patch1003: CVE-2021-4034.patch
 
 %if 0%{?bundled_mozjs}
 Source2: https://ftp.mozilla.org/pub/firefox/releases/%{mozjs_version}esr/source/firefox-%{mozjs_version}esr.source.tar.xz
@@ -175,6 +176,7 @@ Libraries files for polkit.
 # Apply polkit patches
 %patch1001 -p1
 %patch1002 -p1
+%patch1003 -p1
 
 %if 0%{?bundled_mozjs}
 # Extract mozjs archive
@@ -381,6 +383,10 @@ exit 0
 %endif
 
 %changelog
+* Thu Jan 27 2022 Jan Rybar <jrybar@redhat.com> - 0.117-8
+- pkexec: argv overflow results in local privilege esc.
+- Resolves: CVE-2021-4034
+
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 0.117-7
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
